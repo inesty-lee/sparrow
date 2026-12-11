@@ -1,0 +1,14 @@
+.git
+.gitignore
+.idea
+.vscode
+.screenshots
+docs
+deploy
+frontend
+logs
+**/target
+**/node_modules
+**/dist
+**/unpackage
+*.log

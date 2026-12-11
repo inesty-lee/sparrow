@@ -1,0 +1,63 @@
+<svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bgGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#667eea"/>
+      <stop offset="100%" style="stop-color:#764ba2"/>
+    </linearGradient>
+  </defs>
+  
+  <circle cx="50" cy="50" r="48" fill="url(#bgGradient)"/>
+  
+  <g transform="translate(12, 18)">
+    <polygon points="28,8 36,4 40,12 32,16" fill="#f8fafc"/>
+    <polygon points="36,4 44,6 40,12" fill="#e2e8f0"/>
+    <polygon points="28,8 32,16 24,14" fill="#cbd5e1"/>
+    <polygon points="24,14 32,16 28,22" fill="#f1f5f9"/>
+    <polygon points="28,22 32,16 38,20" fill="#e2e8f0"/>
+    <polygon points="32,16 40,12 38,20" fill="#f8fafc"/>
+    <polygon points="40,12 44,6 48,14" fill="#cbd5e1"/>
+    <polygon points="40,12 48,14 38,20" fill="#94a3b8"/>
+    <polygon points="38,20 48,14 44,24" fill="#e2e8f0"/>
+    <polygon points="28,22 38,20 36,28" fill="#f1f5f9"/>
+    <polygon points="38,20 44,24 36,28" fill="#cbd5e1"/>
+    <polygon points="36,28 44,24 48,32" fill="#f8fafc"/>
+    <polygon points="28,22 36,28 32,34" fill="#e2e8f0"/>
+    <polygon points="36,28 48,32 40,36" fill="#94a3b8"/>
+    <polygon points="32,34 36,28 40,36" fill="#cbd5e1"/>
+    <polygon points="40,36 48,32 52,40" fill="#f1f5f9"/>
+    <polygon points="32,34 40,36 36,44" fill="#e2e8f0"/>
+    <polygon points="40,36 52,40 44,48" fill="#cbd5e1"/>
+    <polygon points="36,44 40,36 44,48" fill="#f8fafc"/>
+    <polygon points="44,48 52,40 56,50" fill="#94a3b8"/>
+    <polygon points="44,48 56,50 48,54" fill="#e2e8f0"/>
+    <polygon points="24,14 28,22 20,24" fill="#cbd5e1"/>
+    <polygon points="20,24 28,22 24,32" fill="#f1f5f9"/>
+    <polygon points="28,22 32,34 24,32" fill="#e2e8f0"/>
+    <polygon points="24,32 32,34 28,40" fill="#cbd5e1"/>
+    <polygon points="32,34 36,44 28,40" fill="#f8fafc"/>
+    <polygon points="24,32 28,40 20,38" fill="#94a3b8"/>
+    <polygon points="20,38 28,40 24,48" fill="#e2e8f0"/>
+    <polygon points="28,40 36,44 32,52" fill="#f1f5f9"/>
+    <polygon points="28,40 32,52 24,48" fill="#cbd5e1"/>
+    <polygon points="36,44 44,48 40,56" fill="#e2e8f0"/>
+    <polygon points="36,44 40,56 32,52" fill="#94a3b8"/>
+    <polygon points="16,18 24,14 20,24" fill="#f8fafc"/>
+    <polygon points="16,18 20,24 12,26" fill="#e2e8f0"/>
+    <polygon points="12,26 20,24 16,34" fill="#cbd5e1"/>
+    <polygon points="20,24 24,32 16,34" fill="#f1f5f9"/>
+    <polygon points="16,34 24,32 20,38" fill="#f8fafc"/>
+    <polygon points="16,34 20,38 12,40" fill="#e2e8f0"/>
+    <polygon points="12,40 20,38 16,48" fill="#cbd5e1"/>
+    <polygon points="20,38 24,48 16,48" fill="#f1f5f9"/>
+    <polygon points="20,38 24,32 24,48" fill="#94a3b8"/>
+    <polygon points="56,50 64,46 60,56" fill="#cbd5e1"/>
+    <polygon points="56,50 60,56 52,54" fill="#e2e8f0"/>
+    <polygon points="52,54 60,56 54,62" fill="#f1f5f9"/>
+    <polygon points="60,56 64,46 68,54" fill="#94a3b8"/>
+    <polygon points="60,56 68,54 62,60" fill="#cbd5e1"/>
+    <polygon points="54,62 60,56 62,60" fill="#e2e8f0"/>
+    <circle cx="32" cy="10" r="2" fill="#667eea"/>
+    <circle cx="32" cy="10" r="1" fill="#1e293b"/>
+    <polygon points="20,10 24,8 24,12" fill="#f59e0b"/>
+  </g>
+</svg>

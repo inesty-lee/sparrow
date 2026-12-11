@@ -1,0 +1,7 @@
+spring:
+  # 演示数据不进 Flyway 版本历史，避免关闭 demo profile 后版本校验失败
+  # 脚本幂等，每次启动都会执行；启用方式：--spring.profiles.active=dev,demo
+  sql:
+    init:
+      mode: always
+      data-locations: classpath:db/demo/demo_tenant.sql

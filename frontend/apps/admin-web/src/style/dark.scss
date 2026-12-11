@@ -1,0 +1,197 @@
+@use '~element-plus/theme-chalk/src/dark/css-vars.scss';
+
+html.dark {
+	--el-text-color-primary: #e4e4e7;
+	--el-color-primary-dark-2: var(--el-color-primary-light-2) !important;
+	--el-color-primary-light-9: var(--el-color-primary-dark-8) !important;
+	--el-color-primary-light-8: var(--el-color-primary-dark-7) !important;
+	--el-color-primary-light-7: var(--el-color-primary-dark-6) !important;
+	--el-color-primary-light-5: var(--el-color-primary-dark-4) !important;
+	--el-color-primary-light-3: var(--el-color-primary-dark-3) !important;
+
+	/* 自定义暗色变量 */
+	--bg-base: #09090b;
+	--bg-surface: #111113;
+	--bg-muted: #18181b;
+	--bg-hover: #1c1c1f;
+	--border-light: #1c1c1f;
+	--border-default: #27272a;
+	--text-primary: #fafafa;
+	--text-secondary: #a1a1aa;
+	--text-muted: #71717a;
+	--theme-gradient-active: linear-gradient(135deg, rgba(var(--el-color-primary-rgb, 99,102,241), 0.15), rgba(var(--el-color-primary-rgb, 99,102,241), 0.08));
+
+	#app {background: var(--bg-base);}
+	.login_bg {background: var(--bg-base);}
+
+	/* 顶部导航栏 */
+	.adminui-header {
+		background: rgba(17,17,19,0.72);
+		backdrop-filter: blur(20px) saturate(200%);
+		-webkit-backdrop-filter: blur(20px) saturate(200%);
+		box-shadow: 0 1px 8px rgba(0,0,0,0.2);
+	}
+	.adminui-header .logo-bar {color: var(--text-primary);}
+	.adminui-header-left .nav li {color: var(--text-muted);}
+	.adminui-header-left .nav li:hover {background: var(--bg-hover);color: var(--text-secondary);}
+	.adminui-header-left .nav li.active {
+		background: var(--theme-gradient-active);
+		color: var(--theme-primary);
+	}
+	.adminui-header-menu .el-menu {
+		--el-menu-bg-color: var(--bg-surface) !important;
+		--el-menu-hover-bg-color: var(--bg-hover) !important;
+		--el-menu-text-color: var(--text-muted) !important;
+		--el-menu-active-color: var(--theme-primary) !important;
+	}
+	.adminui-header-menu .el-menu--horizontal > .el-menu-item,
+	.adminui-header-menu .el-menu--horizontal > .el-sub-menu .el-sub-menu__title {
+		color: var(--text-muted);
+	}
+	.adminui-header-menu .el-menu--horizontal > .el-menu-item:hover,
+	.adminui-header-menu .el-menu--horizontal > .el-sub-menu .el-sub-menu__title:hover {
+		background: var(--bg-hover);
+		color: var(--text-secondary);
+	}
+	.adminui-header-menu .el-menu--horizontal > .el-menu-item.is-active {
+		color: var(--theme-primary);
+		background: var(--theme-gradient-active);
+	}
+
+	/* 一级导航 */
+	.aminui-side-split {
+		background: rgba(9,9,11,0.82);
+		backdrop-filter: blur(20px) saturate(200%);
+		-webkit-backdrop-filter: blur(20px) saturate(200%);
+		box-shadow: 2px 0 12px rgba(0,0,0,0.15);
+	}
+	.aminui-side-split li {color: rgba(255,255,255,0.35);}
+	.aminui-side-split li:hover {
+		background: rgba(255,255,255,0.06);
+		color: rgba(255,255,255,0.8);
+	}
+	.aminui-side-split li.active {
+		background: rgba(255,255,255,0.1);
+		color: var(--theme-primary-light);
+	}
+	.aminui-side-split li.active::before {background: var(--theme-primary-light);}
+
+	/* 二级菜单 */
+	.aminui-side {
+		background: rgba(17,17,19,0.68);
+		backdrop-filter: blur(20px) saturate(200%);
+		-webkit-backdrop-filter: blur(20px) saturate(200%);
+		box-shadow: 2px 0 12px rgba(0,0,0,0.15);
+	}
+	.adminui-side-top {border-bottom-color: var(--border-light);}
+	.adminui-side-top h2 {color: var(--text-primary);}
+	.adminui-side-bottom {border-top-color: var(--border-light);}
+	.adminui-side-bottom:hover {background: var(--bg-hover);}
+	.adminui-side-bottom i {color: var(--text-muted);}
+	.adminui-side-bottom:hover i {color: var(--theme-primary);}
+
+	.aminui-side .el-menu {
+		--el-menu-bg-color: transparent;
+		--el-menu-hover-bg-color: var(--bg-hover);
+		--el-menu-text-color: var(--text-muted);
+		--el-menu-active-color: var(--theme-primary);
+	}
+	.aminui-side .el-menu-item,
+	.aminui-side .el-sub-menu__title {color: var(--text-muted);}
+	.aminui-side .el-menu-item:hover,
+	.aminui-side .el-sub-menu__title:hover {background: var(--bg-hover);color: var(--text-secondary);}
+	.aminui-side .el-menu-item.is-active {
+		background: var(--theme-gradient-active);
+		color: var(--theme-primary);
+	}
+	.aminui-side .el-sub-menu.is-active > .el-sub-menu__title {color: var(--theme-primary);}
+
+	/* 顶栏和标签栏 */
+	.adminui-topbar {
+		background: rgba(17,17,19,0.72);
+		backdrop-filter: blur(20px) saturate(200%);
+		-webkit-backdrop-filter: blur(20px) saturate(200%);
+		box-shadow: 0 1px 4px rgba(0,0,0,0.15);
+	}
+	.adminui-tags {
+		background: rgba(17,17,19,0.68);
+		backdrop-filter: blur(20px) saturate(200%);
+		-webkit-backdrop-filter: blur(20px) saturate(200%);
+		box-shadow: 0 1px 2px rgba(0,0,0,0.1);
+	}
+	.adminui-tags li a {color: var(--text-muted);}
+	.adminui-tags li:hover {background: var(--bg-hover);}
+	.adminui-tags li:hover a {color: var(--text-secondary);}
+	.adminui-tags li.active {
+		background: var(--theme-gradient);
+		box-shadow: var(--theme-shadow);
+	}
+	.adminui-tags li.active a {color: #fff;}
+	.adminui-tags li i:hover {background: rgba(255,255,255,0.1);}
+
+	/* 主体内容区 */
+	.adminui-main {
+		background: rgba(17,17,19,0.85);
+		box-shadow: 0 1px 4px rgba(0,0,0,0.15);
+	}
+
+	/* 布局设置按钮 */
+	.layout-setting {box-shadow: -2px 0 10px rgba(var(--el-color-primary-rgb, 99,102,241), 0.3);}
+
+	/* 组件 */
+	.el-header, .el-main.nopadding, .el-footer {background: transparent;border-color: var(--border-light);}
+	.el-main {background: transparent;}
+	.el-aside {background: var(--bg-surface);border-color: var(--border-light);}
+	.el-table .el-table__body-wrapper {background: var(--bg-base);}
+	.el-table th.is-sortable:hover {background: var(--bg-hover);}
+	.drawerBG {background: var(--bg-surface);}
+
+	/* 毛玻璃暗色模式 */
+	.el-card {
+		background: rgba(17,17,19,0.72);
+		border-color: var(--border-default);
+	}
+	.el-dialog {
+		background: rgba(17,17,19,0.85);
+	}
+	.el-drawer {
+		background: rgba(17,17,19,0.85);
+	}
+	.el-popover.el-popper {
+		background: rgba(17,17,19,0.85);
+	}
+	.el-dropdown-menu {
+		background: rgba(17,17,19,0.85);
+	}
+	.el-message {
+		background: rgba(17,17,19,0.85);
+	}
+	.el-notification {
+		background: rgba(17,17,19,0.85);
+	}
+
+	/* Element Plus 按钮暗色模式 */
+	.el-button--default {
+		border-color: var(--border-default);
+		color: var(--text-secondary);
+	}
+	.el-button--default:hover {
+		color: var(--theme-primary);
+		border-color: var(--theme-primary);
+		background: var(--theme-primary-bg);
+	}
+	.el-button--primary.is-plain {
+		background: rgba(var(--el-color-primary-rgb, 99,102,241), 0.1);
+		border-color: rgba(var(--el-color-primary-rgb, 99,102,241), 0.3);
+		color: var(--theme-primary-light);
+	}
+	.el-button--primary.is-plain:hover {
+		background: var(--theme-primary);
+		border-color: var(--theme-primary);
+		color: #fff;
+	}
+
+	/* 滚动条 */
+	.aminui-body ::-webkit-scrollbar-thumb {background: #3f3f46;}
+	.aminui-body ::-webkit-scrollbar-thumb:hover {background: #52525b;}
+}

@@ -1,0 +1,14 @@
+{
+  "name": "@sparrow/auth-sdk",
+  "version": "0.1.0",
+  "description": "Sparrow 多认证域登录态 SDK：token、tokenName、clientId 与请求头构建",
+  "type": "module",
+  "main": "src/index.js",
+  "module": "src/index.js",
+  "exports": {
+    ".": "./src/index.js"
+  },
+  "files": [
+    "src"
+  ]
+}

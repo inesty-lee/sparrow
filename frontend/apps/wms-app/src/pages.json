@@ -1,0 +1,107 @@
+{
+	"easycom": {
+		"autoscan": true,
+		"custom": {}
+	},
+	"pages": [{
+		"path": "pages/index/index",
+		"style": {
+			"navigationBarTitleText": "工作台",
+			"navigationStyle": "custom",
+			"enablePullDownRefresh": true
+		}
+	}],
+	"subPackages": [{
+		"root": "pages/admin",
+		"pages": [{
+			"path": "mine",
+			"style": {
+				"navigationBarTitleText": "个人中心",
+				"navigationStyle": "custom"
+			}
+		}, {
+			"path": "order/list",
+			"style": {
+				"navigationBarTitleText": "订单管理",
+				"enablePullDownRefresh": true
+			}
+		}, {
+			"path": "order/detail",
+			"style": {
+				"navigationBarTitleText": "订单处理"
+			}
+		}, {
+			"path": "stock/list",
+			"style": {
+				"navigationBarTitleText": "库存管理",
+				"enablePullDownRefresh": true
+			}
+		}, {
+			"path": "stock/detail",
+			"style": {
+				"navigationBarTitleText": "库存详情"
+			}
+		}, {
+			"path": "stock/inbound",
+			"style": {
+				"navigationBarTitleText": "入库"
+			}
+		}, {
+			"path": "stock/outbound",
+			"style": {
+				"navigationBarTitleText": "出库"
+			}
+		}, {
+			"path": "product/list",
+			"style": {
+				"navigationBarTitleText": "商品管理",
+				"enablePullDownRefresh": true
+			}
+		}, {
+			"path": "product/edit",
+			"style": {
+				"navigationBarTitleText": "编辑商品"
+			}
+		}]
+	}, {
+		"root": "pages/account",
+		"pages": [{
+			"path": "login/index",
+			"style": {
+				"navigationBarTitleText": "登录"
+			}
+		}, {
+			"path": "setting",
+			"style": {
+				"navigationBarTitleText": "设置"
+			}
+		}]
+	}, {
+		"root": "pages/feedback",
+		"pages": [{
+			"path": "index",
+			"style": {
+				"navigationBarTitleText": "意见反馈"
+			}
+		}]
+	}, {
+		"root": "pages/public",
+		"pages": [{
+			"path": "404",
+			"style": {
+				"navigationBarTitleText": "页面不存在"
+			}
+		}, {
+			"path": "webview",
+			"style": {
+				"navigationBarTitleText": "网页"
+			}
+		}]
+	}],
+	"globalStyle": {
+		"navigationBarTextStyle": "black",
+		"navigationBarTitleText": "",
+		"navigationBarBackgroundColor": "#ffffff",
+		"backgroundColor": "#F8FAFC"
+	}
+}

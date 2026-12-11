@@ -1,0 +1,14 @@
+{
+  "name": "@sparrow/cms-shared",
+  "version": "0.1.0",
+  "description": "CMS 业务域共享常量与纯函数，供 cms-app / 管理端复用",
+  "type": "module",
+  "main": "src/index.js",
+  "module": "src/index.js",
+  "exports": {
+    ".": "./src/index.js"
+  },
+  "files": [
+    "src"
+  ]
+}

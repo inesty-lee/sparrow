@@ -1,0 +1,1 @@
+docker stop clean-admin-test && docker rm clean-admin-test && docker rmi clean-admin-test&&docker-compose up -d clean-admin-test&&docker logs clean-admin-test -f --tail 1000

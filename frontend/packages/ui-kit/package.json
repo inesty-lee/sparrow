@@ -1,0 +1,17 @@
+{
+  "name": "@sparrow/ui-kit",
+  "version": "0.1.0",
+  "description": "Sparrow Web 端通用组件与设计变量（Vue 3）",
+  "type": "module",
+  "main": "src/index.js",
+  "module": "src/index.js",
+  "exports": {
+    ".": "./src/index.js"
+  },
+  "files": [
+    "src"
+  ],
+  "peerDependencies": {
+    "vue": "^3.0.0"
+  }
+}

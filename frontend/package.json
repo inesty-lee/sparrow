@@ -1,0 +1,32 @@
+{
+  "name": "sparrow-monorepo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Sparrow 多端后台：PC 管理端 + 业务域 uni-app + 共享 SDK",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev:admin": "npm --workspace @sparrow/admin-web run serve",
+    "build:admin": "npm --workspace @sparrow/admin-web run build",
+    "dev:cms": "npm --workspace @sparrow/cms-app run dev:h5",
+    "dev:cms:mp": "npm --workspace @sparrow/cms-app run dev:mp-weixin",
+    "build:cms:h5": "npm --workspace @sparrow/cms-app run build:h5",
+    "build:cms:mp": "npm --workspace @sparrow/cms-app run build:mp-weixin",
+    "build:cms:app": "npm --workspace @sparrow/cms-app run build:app",
+    "dev:wms": "npm --workspace @sparrow/wms-app run dev:h5",
+    "dev:wms:mp": "npm --workspace @sparrow/wms-app run dev:mp-weixin",
+    "build:wms:h5": "npm --workspace @sparrow/wms-app run build:h5",
+    "build:wms:mp": "npm --workspace @sparrow/wms-app run build:mp-weixin",
+    "build:wms:app": "npm --workspace @sparrow/wms-app run build:app",
+    "dev:catalog": "npm --workspace @sparrow/wms-catalog-app run dev:h5",
+    "dev:catalog:mp": "npm --workspace @sparrow/wms-catalog-app run dev:mp-weixin",
+    "build:catalog:h5": "npm --workspace @sparrow/wms-catalog-app run build:h5",
+    "build:catalog:mp": "npm --workspace @sparrow/wms-catalog-app run build:mp-weixin",
+    "build:catalog:app": "npm --workspace @sparrow/wms-catalog-app run build:app"
+  },
+  "engines": {
+    "node": ">=18.12.0"
+  }
+}

@@ -1,0 +1,228 @@
+{
+    "easycom": {
+        "autoscan": true,
+        "custom": {}
+    },
+    "pages": [{
+        "path": "pages/index/index",
+        "style": {
+            "navigationBarTitleText": "首页",
+            "enablePullDownRefresh": true
+        }
+    }, {
+        "path": "pages/wms/index",
+        "style": {
+            "navigationBarTitleText": "仓储管理",
+            "enablePullDownRefresh": true
+        }
+    }, {
+        "path": "pages/mine/index",
+        "style": {
+            "navigationBarTitleText": "我的"
+        },
+        "needLogin": true
+    }],
+    "subPackages": [{
+        "root": "pages/public",
+        "pages": [{
+                "path": "404",
+                "style": {
+                    "navigationBarTitleText": "404"
+                }
+            },
+            {
+                "path": "contact-us",
+                "style": {
+                    "navigationBarTitleText": "联系我们"
+                }
+            },
+            {
+                "path": "webview",
+                "style": {
+                    "navigationBarTitleText": "外部页面"
+                }
+            },
+            {
+                "path": "empty-template",
+                "style": {
+                    "navigationBarTitleText": "空模板"
+                }
+            },
+            {
+                "path": "cms-page",
+                "style": {
+                    "navigationBarTitleText": "页面详情"
+                }
+            }
+        ]
+    }, {
+        "root": "pages/account",
+        "pages": [{
+                "path": "login/index",
+                "style": {
+                    "navigationBarTitleText": "登录"
+                }
+            },
+            {
+                "path": "account-setting",
+                "style": {
+                    "navigationBarTitleText": "账号设置"
+                }
+            },
+            {
+                "path": "reset-password",
+                "style": {
+                    "navigationBarTitleText": "修改密码"
+                }
+            },
+            {
+                "path": "telephone-binding",
+                "style": {
+                    "navigationBarTitleText": "绑定手机"
+                }
+            },
+            {
+                "path": "email-binding",
+                "style": {
+                    "navigationBarTitleText": "绑定邮箱"
+                }
+            },
+            {
+                "path": "privacy-setting",
+                "style": {
+                    "navigationBarTitleText": "账号隐私设置"
+                }
+            },
+            {
+                "path": "wechat-unbind",
+                "style": {
+                    "navigationBarTitleText": "解绑微信账号"
+                }
+            },
+            {
+                "path": "forgot-password",
+                "style": {
+                    "navigationBarTitleText": "忘记密码"
+                }
+            }
+        ]
+    }, {
+        "root": "pages/message",
+        "pages": [{
+                "path": "list",
+                "style": {
+                    "navigationBarTitleText": "消息",
+                    "enablePullDownRefresh": true
+                }
+            },
+            {
+                "path": "chat-room",
+                "style": {
+                    "navigationBarTitleText": "聊天室",
+                    "enablePullDownRefresh": true
+                }
+            },
+            {
+                "path": "notification",
+                "style": {
+                    "navigationBarTitleText": "消息通知",
+                    "enablePullDownRefresh": true
+                }
+            },
+            {
+                "path": "notification-detail",
+                "style": {
+                    "navigationBarTitleText": "消息详情"
+                }
+            }
+        ]
+    }, {
+        "root": "pages/notice",
+        "pages": [{
+                "path": "list",
+                "style": {
+                    "navigationBarTitleText": "通知公告",
+                    "enablePullDownRefresh": true
+                }
+            },
+            {
+                "path": "detail",
+                "style": {
+                    "navigationBarTitleText": "文章详情"
+                }
+            }
+        ]
+    }, {
+        "root": "pages/wms",
+        "pages": [{
+                "path": "stock/list",
+                "style": {
+                    "navigationBarTitleText": "库存查询",
+                    "enablePullDownRefresh": true
+                }
+            },
+            {
+                "path": "stock/detail",
+                "style": {
+                    "navigationBarTitleText": "库存详情"
+                }
+            },
+            {
+                "path": "barcode/scan",
+                "style": {
+                    "navigationBarTitleText": "条码扫描"
+                }
+            },
+            {
+                "path": "inbound/index",
+                "style": {
+                    "navigationBarTitleText": "入库管理"
+                }
+            },
+            {
+                "path": "outbound/index",
+                "style": {
+                    "navigationBarTitleText": "出库管理"
+                }
+            },
+            {
+                "path": "check/index",
+                "style": {
+                    "navigationBarTitleText": "库存盘点"
+                }
+            },
+            {
+                "path": "alert/list",
+                "style": {
+                    "navigationBarTitleText": "库存预警",
+                    "enablePullDownRefresh": true
+                }
+            }
+        ]
+    }],
+    "globalStyle": {
+        "navigationBarTextStyle": "black",
+        "navigationBarTitleText": "",
+        "navigationBarBackgroundColor": "#ffffff",
+        "backgroundColor": "#F8F8F8"
+    },
+    "tabBar": {
+        "color": "#999999",
+        "selectedColor": "#007AFF",
+        "borderStyle": "black",
+        "backgroundColor": "#ffffff",
+        "list": [{
+                "pagePath": "pages/index/index",
+                "text": "首页"
+            },
+            {
+                "pagePath": "pages/wms/index",
+                "text": "仓储"
+            },
+            {
+                "pagePath": "pages/mine/index",
+                "text": "我的"
+            }
+        ]
+    }
+}

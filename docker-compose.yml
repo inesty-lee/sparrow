@@ -1,0 +1,72 @@
+version: '3'
+services:
+  redis-sparrow:
+    image: redis:6.2.6
+    ports:
+      - 6390:6379
+    restart: always
+    container_name: redis-sparrow
+    hostname: redis-sparrow
+    networks:
+      - sparrow
+  mysql-sparrow:
+    image: mysql:8.0
+    container_name: mysql-sparrow
+    hostname: mysql-sparrow
+    restart: always
+    # 仅在 --profile local 时启动：docker compose --profile local up -d
+    profiles:
+      - local
+    environment:
+      - MYSQL_ROOT_PASSWORD=${MYSQL_ROOT_PASSWORD:-sparrow@2026}
+      - MYSQL_DATABASE=sparrow
+      - TZ=Asia/Shanghai
+    command: --character-set-server=utf8mb4 --collation-server=utf8mb4_general_ci
+    ports:
+      - 3307:3306
+    volumes:
+      - /home/sparrow/mysql:/var/lib/mysql
+    networks:
+      - sparrow
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h localhost -uroot -p$$MYSQL_ROOT_PASSWORD"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+  sparrow-test:
+    build:
+      context: .
+      dockerfile: web/Dockerfile
+    restart: always
+    ports:
+      - 20008:20008
+    container_name: sparrow-test
+    hostname: sparrow-test
+    image: sparrow-test
+    environment:
+      - SPRING_PROFILES_ACTIVE=test
+      # 容器内访问 Redis 使用服务名
+      - TEST_REDIS_HOST=redis-sparrow
+      # --profile local 全容器化部署时，取消注释以下三行，把数据源指向容器内 MySQL
+      # （Flyway 会在应用首次启动时自动建表并写入种子数据）
+      # - TEST_DB_HOST=mysql-sparrow
+      # - TEST_DB_USERNAME=root
+      # - TEST_DB_PASSWORD=${MYSQL_ROOT_PASSWORD:-sparrow@2026}
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fs http://localhost:20008/actuator/health | grep -q UP"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 90s
+    volumes:
+      #      映射上传路径到宿主机，容器内的路径要和配置文件中的一致
+      - /home/sparrow/upload:/home/sparrow/upload
+networks:
+  sparrow:
+    driver: bridge
+    ipam:
+      driver: default
+      config:
+        - subnet: 172.54.0.0/16
+          gateway: 172.54.0.1

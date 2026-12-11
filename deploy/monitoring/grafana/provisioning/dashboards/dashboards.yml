@@ -1,0 +1,13 @@
+apiVersion: 1
+
+# 仪表盘自动加载（读取 ./grafana/dashboards 下的 JSON）
+providers:
+  - name: sparrow
+    orgId: 1
+    folder: ''
+    type: file
+    disableDeletion: false
+    updateIntervalSeconds: 30
+    allowUiUpdates: true
+    options:
+      path: /var/lib/grafana/dashboards

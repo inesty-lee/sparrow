@@ -1,0 +1,32 @@
+# Prometheus 抓取配置
+# 应用侧指标端点：http://<host>:20008/actuator/prometheus
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+  external_labels:
+    monitor: sparrow
+
+scrape_configs:
+  # 应用指标（单实例）
+  - job_name: 'sparrow'
+    metrics_path: '/actuator/prometheus'
+    static_configs:
+      # 宿主机上的应用（容器内通过 host.docker.internal 访问）
+      - targets: ['host.docker.internal:20008']
+        labels:
+          application: sparrow
+          env: prod
+
+  # 多实例部署时改为下面的写法（或配合服务发现）：
+  # - job_name: 'sparrow-cluster'
+  #   metrics_path: '/actuator/prometheus'
+  #   static_configs:
+  #     - targets:
+  #         - 'host.docker.internal:20008'
+  #         - 'host.docker.internal:20009'
+  #       labels:
+  #         application: sparrow
+
+  - job_name: 'prometheus'
+    static_configs:
+      - targets: ['localhost:9090']

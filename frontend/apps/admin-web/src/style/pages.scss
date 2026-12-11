@@ -1,0 +1,226 @@
+/* USERCENTER */
+.page-user {
+	.user-info-top {text-align: center;}
+	.user-info-top h2 {font-size: 18px;margin-top: 5px;}
+	.user-info-top p {margin: 8px 0 10px 0;}
+	.menu {background: none;}
+	.menu .el-menu-item {font-size: 12px;--el-menu-item-height:50px;}
+	.menu .el-menu-item-group {border-top: 1px solid var(--border-light);}
+	.menu .el-menu-item-group:first-child {border: 0;}
+}
+
+/*static-table*/
+.static-table {border-collapse: collapse;width: 100%;font-size: 14px;margin-bottom: 45px;line-height: 1.5em;}
+.static-table th {text-align: left;white-space: nowrap;color: var(--text-muted);font-weight: 500;border-bottom: 1px solid var(--border-default);padding: 15px;max-width: 250px;}
+.static-table td {border-bottom: 1px solid var(--border-light);padding: 15px;max-width: 250px;color: var(--text-secondary);}
+
+/*header-tabs*/
+.header-tabs {padding:10px 0 0 0;display:block;border:0!important;height:50px;background: none;}
+.header-tabs .el-tabs__header {padding-left:10px;margin: 0;}
+.header-tabs .el-tabs__content {display: none;}
+.header-tabs .el-tabs__nav {border-radius: 0 !important;}
+.header-tabs .el-tabs__item {font-size: 13px;}
+.header-tabs .el-tabs__item.is-active {background-color: var(--bg-surface);}
+
+/*common-page*/
+.common-page {}
+.common-header-left {display: flex;align-items: center;}
+.common-header-logo {display: flex;align-items: center;}
+.common-header-logo img {height:30px;margin-right: 10px;vertical-align: bottom;}
+.common-header-logo label {font-size: 20px;}
+.common-header-title {font-size: 16px;border-left: 1px solid var(--border-light);margin-left: 15px;padding-left: 15px;}
+.common-header-right {display: flex;align-items: center;}
+.common-header-right a {font-size: 14px;color: var(--theme-primary);cursor: pointer;}
+.common-header-right a:hover {color: var(--theme-primary-light);}
+.common-container {max-width: 1240px;margin:30px auto 30px auto;}
+.common-main {padding:20px;}
+.common-title {font-size: 26px;margin-bottom: 20px;font-weight: normal;}
+.common-main .el-form {width: 500px;margin:30px auto;}
+.common-main .el-steps .el-step__title {font-size: 14px;}
+.common-main .el-steps .el-step__icon {border: 1px solid;}
+.common-main .yzm {display: flex;width: 100%;}
+.common-main .yzm .el-button {margin-left: 10px;}
+.common-main .link {color: var(--theme-primary);cursor: pointer;}
+.common-main .link:hover {color: var(--theme-primary-light);}
+
+/* ==================== Element Plus 组件现代�?==================== */
+
+/* 卡片 */
+.el-card {
+	border-radius: var(--radius-md);
+	border: 1px solid var(--border-light);
+	background: rgba(255,255,255,0.72);
+	backdrop-filter: blur(12px) saturate(200%);
+	-webkit-backdrop-filter: blur(12px) saturate(200%);
+	box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+	transition: box-shadow 0.25s ease;
+}
+.el-card:hover {
+	box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+}
+.el-card__body {
+	padding: var(--space-xl);
+}
+
+/* 对话�?*/
+.el-dialog {
+	border-radius: var(--radius-lg);
+	overflow: hidden;
+	backdrop-filter: blur(20px) saturate(200%);
+	-webkit-backdrop-filter: blur(20px) saturate(200%);
+}
+.el-dialog__header {
+	padding: var(--space-xl) var(--space-2xl) var(--space-md);
+	border-bottom: 1px solid var(--border-light);
+}
+.el-dialog__body {
+	padding: var(--space-2xl);
+}
+.el-dialog__footer {
+	padding: var(--space-md) var(--space-2xl) var(--space-xl);
+	border-top: 1px solid var(--border-light);
+}
+
+/* 抽屉 */
+.el-drawer {
+	border-radius: var(--radius-lg) 0 0 var(--radius-lg);
+	backdrop-filter: blur(20px) saturate(200%);
+	-webkit-backdrop-filter: blur(20px) saturate(200%);
+}
+
+/* 输入�?*/
+.el-input__wrapper {
+	border-radius: var(--radius-sm);
+	transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.el-input__wrapper:hover {
+	box-shadow: 0 0 0 1px var(--border-default) inset;
+}
+.el-input__wrapper.is-focus {
+	box-shadow: 0 0 0 1px var(--theme-primary) inset !important;
+}
+
+/* 选择�?*/
+.el-select .el-input__wrapper {
+	border-radius: var(--radius-sm);
+}
+
+/* 表格 */
+.el-table {
+	--el-table-border-color: var(--border-light);
+	--el-table-header-bg-color: var(--bg-muted);
+	border-radius: var(--radius-md);
+	overflow: hidden;
+}
+.el-table th.el-table__cell {
+	font-weight: 600;
+	color: var(--text-secondary);
+	font-size: 13px;
+}
+.el-table td.el-table__cell {
+	color: var(--text-secondary);
+}
+
+/* 标签 */
+.el-tag {
+	border-radius: var(--radius-sm);
+	font-weight: 500;
+}
+
+/* 分页 */
+.el-pagination .el-pager li {
+	border-radius: var(--radius-sm);
+	font-weight: 500;
+}
+.el-pagination .el-pager li.is-active {
+	background: var(--theme-gradient);
+}
+.el-pagination button {
+	border-radius: var(--radius-sm);
+}
+
+/* 标签�?*/
+.el-tabs__item {
+	font-weight: 500;
+	transition: color 0.2s ease;
+}
+.el-tabs__active-bar {
+	border-radius: 2px;
+}
+
+/* 开�?*/
+.el-switch {
+	--el-switch-on-color: var(--theme-primary);
+}
+
+/* 单选框 */
+.el-radio__input.is-checked .el-radio__inner {
+	background: var(--theme-primary);
+	border-color: var(--theme-primary);
+}
+
+/* 复选框 */
+.el-checkbox__input.is-checked .el-checkbox__inner {
+	background: var(--theme-primary);
+	border-color: var(--theme-primary);
+}
+
+/* 消息提示 */
+.el-message {
+	border-radius: var(--radius-md);
+	backdrop-filter: blur(16px) saturate(200%);
+	-webkit-backdrop-filter: blur(16px) saturate(200%);
+}
+
+/* 通知 */
+.el-notification {
+	border-radius: var(--radius-md);
+	backdrop-filter: blur(16px) saturate(200%);
+	-webkit-backdrop-filter: blur(16px) saturate(200%);
+}
+
+/* 弹出�?*/
+.el-popover.el-popper {
+	border-radius: var(--radius-md);
+	backdrop-filter: blur(16px) saturate(200%);
+	-webkit-backdrop-filter: blur(16px) saturate(200%);
+}
+
+/* 下拉菜单 */
+.el-dropdown-menu {
+	border-radius: var(--radius-md);
+	padding: var(--space-xs);
+	backdrop-filter: blur(16px) saturate(200%);
+	-webkit-backdrop-filter: blur(16px) saturate(200%);
+}
+.el-dropdown-menu__item {
+	border-radius: var(--radius-sm);
+	padding: 8px 14px;
+	font-weight: 500;
+}
+
+/* 面包�?*/
+.el-breadcrumb__inner {
+	font-weight: 500;
+}
+
+/* 加载 */
+.el-loading-spinner .circular .path {
+	stroke: var(--theme-primary);
+}
+
+/* 进度�?*/
+.el-progress-bar__inner {
+	background: var(--theme-gradient);
+}
+
+/* 时间�?*/
+.el-timeline-item__node {
+	background: var(--theme-primary);
+}
+
+/* 徽章 */
+.el-badge__content {
+	background: var(--theme-gradient);
+	border-radius: var(--radius-full);
+}

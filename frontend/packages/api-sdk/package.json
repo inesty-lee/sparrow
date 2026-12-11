@@ -1,0 +1,14 @@
+{
+  "name": "@sparrow/api-sdk",
+  "version": "0.1.0",
+  "description": "Sparrow 通用请求层：基于 fetch，可注入认证头、统一错误处理",
+  "type": "module",
+  "main": "src/index.js",
+  "module": "src/index.js",
+  "exports": {
+    ".": "./src/index.js"
+  },
+  "files": [
+    "src"
+  ]
+}

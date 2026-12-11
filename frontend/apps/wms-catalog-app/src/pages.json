@@ -1,0 +1,29 @@
+{
+    "pages": [
+        {
+            "path": "pages/index/index",
+            "style": {
+                "navigationBarTitleText": "产品中心",
+                "enablePullDownRefresh": true
+            }
+        },
+        {
+            "path": "pages/product/detail",
+            "style": {
+                "navigationBarTitleText": "产品详情"
+            }
+        },
+        {
+            "path": "pages/company/index",
+            "style": {
+                "navigationBarTitleText": "联系我们"
+            }
+        }
+    ],
+    "globalStyle": {
+        "navigationBarTextStyle": "black",
+        "navigationBarTitleText": "产品中心",
+        "navigationBarBackgroundColor": "#FFFFFF",
+        "backgroundColor": "#F5F6F8"
+    }
+}

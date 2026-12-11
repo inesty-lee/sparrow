@@ -1,0 +1,48 @@
+spring:
+  profiles:
+    active: dev
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+    # 全新空库：直接执行 V1 初始化基线；
+    # 已有表的库（无 flyway_schema_history）：自动 baseline 到 V1，跳过 V1 建表，后续只执行 V2+
+    baseline-on-migrate: true
+    baseline-version: 1
+
+# 配置加密（jasypt）：yml 中敏感值用 ENC(密文) 包裹，启动时自动解密
+# 密钥通过环境变量注入（不要写进代码库）：export JASYPT_ENCRYPTOR_PASSWORD=你的密钥
+# 生成密文：运行 org.clean.common.tools.ConfigEncryptor（用法见 README「配置加密」章节）
+# 未使用 ENC(...) 时本配置不生效，可安全保留
+jasypt:
+  encryptor:
+    password: ${JASYPT_ENCRYPTOR_PASSWORD:}
+    algorithm: PBEWITHHMACSHA512ANDAES_256
+    iv-generator-classname: org.jasypt.iv.RandomIvGenerator
+
+# 短信平台密钥加密密钥（数据库中的 AccessKeySecret 使用该密钥加密）
+# 生产环境请通过环境变量 SMS_SECRET_KEY 注入，未配置时复用 JASYPT_ENCRYPTOR_PASSWORD
+app:
+  sms:
+    secret-key: ${SMS_SECRET_KEY:${JASYPT_ENCRYPTOR_PASSWORD:}}
+  security:
+    login:
+      # 连续登录失败达到该次数后锁定账号
+      max-fail-count: 5
+      # 锁定时长（分钟）
+      lock-minutes: 15
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,prometheus
+  endpoint:
+    health:
+      show-details: never
+  metrics:
+    tags:
+      application: sparrow
+    distribution:
+      # 为 HTTP 请求指标开启直方图：Grafana 可用 histogram_quantile 计算 P95/P99 延迟
+      percentiles-histogram:
+        http.server.requests: true

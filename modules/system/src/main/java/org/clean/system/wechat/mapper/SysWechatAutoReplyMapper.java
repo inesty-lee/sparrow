@@ -1,0 +1,9 @@
+package org.clean.system.wechat.mapper;
+
+import com.mybatisflex.core.BaseMapper;
+import org.apache.ibatis.annotations.Mapper;
+import org.clean.system.wechat.entity.SysWechatAutoReply;
+
+@Mapper
+public interface SysWechatAutoReplyMapper extends BaseMapper<SysWechatAutoReply> {
+}

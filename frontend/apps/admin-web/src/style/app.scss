@@ -1,0 +1,471 @@
+/* 全局 */
+#app, body, html {
+	width: 100%;
+	height: 100%;
+	background-color: var(--bg-base);
+	font-size: 12px;
+	font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
+}
+a {color: var(--text-secondary);text-decoration: none;}
+a:hover, a:focus {color: var(--text-primary);text-decoration: none;}
+a:link {text-decoration: none;}
+a:-webkit-any-link {text-decoration: none;}
+a,button,input,textarea{-webkit-tap-highlight-color:rgba(0,0,0,0);box-sizing: border-box;outline:none !important; -webkit-appearance: none;}
+* {margin: 0;padding: 0;box-sizing: border-box;outline: none;}
+
+/* 大布局样式 */
+.aminui {display: flex;flex-flow: column;}
+.aminui-wrapper {display: flex;flex:1;overflow: hidden;padding: var(--space-sm);gap: var(--space-sm);}
+
+/* 全局滚动条样式 */
+.scrollable {-webkit-overflow-scrolling: touch;}
+::-webkit-scrollbar {width: 5px;height: 5px;}
+::-webkit-scrollbar-thumb {background: rgba(0,0,0,0.1);border-radius: 10px;}
+::-webkit-scrollbar-thumb:hover {background: rgba(0,0,0,0.18);}
+::-webkit-scrollbar-track {background-color: transparent;}
+
+/*布局设置按钮*/
+.layout-setting {
+	position: fixed;
+	width: 44px;
+	height: 44px;
+	border-radius: var(--radius-md) 0 0 var(--radius-md);
+	bottom: 80px;
+	right: 0px;
+	z-index: 100;
+	background: var(--theme-gradient);
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	cursor: pointer;
+	transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+	box-shadow: -2px 0 10px rgba(var(--el-color-primary-rgb, 59,130,246), 0.25);
+}
+.layout-setting:hover {
+	transform: translateX(-4px);
+	box-shadow: -4px 0 16px rgba(var(--el-color-primary-rgb, 59,130,246), 0.35);
+}
+.layout-setting i {font-size: 18px;color: #fff;}
+
+/* ==================== 顶部导航栏 ==================== */
+.adminui-header {
+	height: 56px;
+	background: rgba(255,255,255,0.72);
+	backdrop-filter: blur(20px) saturate(200%);
+	-webkit-backdrop-filter: blur(20px) saturate(200%);
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	padding: 0 var(--space-xl);
+	flex-shrink: 0;
+	box-shadow: 0 1px 8px rgba(0,0,0,0.06);
+	z-index: 3;
+	border-radius: var(--radius-lg);
+	margin: var(--space-sm) var(--space-sm) 0 var(--space-sm);
+}
+.adminui-header-left {
+	display: flex;
+	align-items: center;
+	height: 100%;
+}
+.adminui-header-right {
+	display: flex;
+	align-items: center;
+	height: 100%;
+}
+.adminui-header .logo-bar {
+	display: flex;
+	align-items: center;
+	font-size: 16px;
+	font-weight: 700;
+	color: var(--text-primary);
+	white-space: nowrap;
+	gap: 10px;
+}
+.adminui-header .logo-bar .logo {
+	height: 28px;
+	flex-shrink: 0;
+}
+
+/* 通栏布局 - 顶部导航菜单 */
+.adminui-header-left .nav {
+	display: flex;
+	align-items: center;
+	height: 100%;
+	margin-left: 32px;
+	gap: var(--space-xs);
+}
+.adminui-header-left .nav li {
+	cursor: pointer;
+	height: 36px;
+	line-height: 36px;
+	padding: 0 var(--space-lg);
+	color: var(--text-muted);
+	font-size: 13px;
+	font-weight: 500;
+	border-radius: var(--radius-sm);
+	transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	white-space: nowrap;
+}
+.adminui-header-left .nav li i {font-size: 15px;}
+.adminui-header-left .nav li:hover {
+	background: var(--bg-hover);
+	color: var(--text-primary);
+}
+.adminui-header-left .nav li.active {
+	background: var(--theme-gradient-active);
+	color: var(--theme-primary);
+	font-weight: 600;
+}
+
+/* 功能坞布局 - 顶部水平菜单 */
+.adminui-header-menu {
+	height: 100%;
+	display: flex;
+	align-items: center;
+}
+.adminui-header-menu .el-menu--horizontal {
+	border-bottom: none !important;
+	height: 100%;
+}
+.adminui-header-menu .el-menu--horizontal > .el-menu-item,
+.adminui-header-menu .el-menu--horizontal > .el-sub-menu .el-sub-menu__title {
+	height: 40px;
+	line-height: 40px;
+	color: var(--text-muted);
+	font-weight: 500;
+	border-radius: var(--radius-sm);
+	margin: 0 2px;
+	transition: all 0.2s ease;
+	border-bottom: none !important;
+}
+.adminui-header-menu .el-menu--horizontal > .el-menu-item:hover,
+.adminui-header-menu .el-menu--horizontal > .el-sub-menu .el-sub-menu__title:hover {
+	background: var(--bg-hover);
+	color: var(--text-primary);
+}
+.adminui-header-menu .el-menu--horizontal > .el-menu-item.is-active {
+	color: var(--theme-primary);
+	font-weight: 600;
+	border-bottom: none !important;
+	background: var(--theme-gradient-active);
+}
+
+/* ==================== 左侧一级导航（默认布局） ==================== */
+.aminui-side-split {
+	width: 64px;
+	flex-shrink: 0;
+	background: rgba(15,23,42,0.82);
+	backdrop-filter: blur(20px) saturate(200%);
+	-webkit-backdrop-filter: blur(20px) saturate(200%);
+	display: flex;
+	flex-flow: column;
+	border-right: none;
+	border-radius: var(--radius-lg);
+	box-shadow: 2px 0 12px rgba(0,0,0,0.08);
+}
+.aminui-side-split-top {
+	height: 56px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+.aminui-side-split-top a {
+	display: inline-block;
+	width: 100%;
+	height: 100%;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+.aminui-side-split-top .logo {height: 28px;vertical-align: bottom;filter: brightness(1.2);}
+.adminui-side-split-scroll {
+	overflow: auto;
+	overflow-x: hidden;
+	height: 100%;
+	flex: 1;
+	padding: var(--space-sm) 0;
+}
+.aminui-side-split li {
+	cursor: pointer;
+	width: 44px;
+	height: 44px;
+	color: rgba(255,255,255,0.5);
+	text-align: center;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	margin: 2px auto;
+	transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+	border-radius: var(--radius-md);
+	position: relative;
+}
+.aminui-side-split li i {font-size: 18px;transition: transform 0.25s ease;}
+.aminui-side-split li p {margin-top: 2px;font-size: 10px;font-weight: 500;}
+.aminui-side-split li:hover {
+	background: rgba(255,255,255,0.08);
+	color: rgba(255,255,255,0.9);
+	transform: scale(1.05);
+}
+.aminui-side-split li.active {
+	background: rgba(255,255,255,0.12);
+	color: #fff;
+}
+.aminui-side-split li.active::before {
+	content: '';
+	position: absolute;
+	left: -10px;
+	top: 50%;
+	transform: translateY(-50%);
+	width: 3px;
+	height: 20px;
+	background: #fff;
+	border-radius: 0 3px 3px 0;
+}
+
+.adminui-side-split-scroll::-webkit-scrollbar-thumb {background-color: rgba(255,255,255,0.08);border-radius: 10px;}
+.adminui-side-split-scroll::-webkit-scrollbar-track {background-color: transparent;}
+
+/* ==================== 左侧二级菜单 ==================== */
+.aminui-side {
+	display: flex;
+	flex-flow: column;
+	flex-shrink: 0;
+	width: 220px;
+	background: rgba(255,255,255,0.68);
+	backdrop-filter: blur(20px) saturate(200%);
+	-webkit-backdrop-filter: blur(20px) saturate(200%);
+	border-right: none;
+	transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+	box-shadow: 2px 0 12px rgba(0,0,0,0.06);
+	position: relative;
+	z-index: 2;
+	border-radius: var(--radius-lg);
+}
+
+/* 侧边栏顶部标题 */
+.adminui-side-top {
+	height: 48px;
+	display: flex;
+	align-items: center;
+	padding: 0 var(--space-xl);
+	flex-shrink: 0;
+	border-bottom: 1px solid var(--border-light);
+}
+.adminui-side-top h2 {
+	font-size: 14px;
+	font-weight: 700;
+	color: var(--text-primary);
+	letter-spacing: -0.2px;
+}
+
+.adminui-side-scroll {overflow: auto;overflow-x:hidden;flex: 1;padding: var(--space-xs) 0;}
+
+/* 侧边栏底部折叠按钮 */
+.adminui-side-bottom {
+	border-top: 1px solid var(--border-light);
+	height: 44px;
+	cursor: pointer;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	transition: all 0.25s ease;
+	flex-shrink: 0;
+}
+.adminui-side-bottom i {font-size: 16px;color: var(--text-muted);transition: all 0.25s ease;}
+.adminui-side-bottom:hover {background: var(--bg-muted);}
+.adminui-side-bottom:hover i {color: var(--theme-primary);transform: scale(1.1);}
+
+/* 折叠状态 */
+.aminui-side.isCollapse {width: 64px;}
+.aminui-side.isCollapse .adminui-side-bottom i {font-size: 18px;}
+
+/* ==================== 右侧内容区 ==================== */
+.aminui-body {
+	flex: 1;
+	display: flex;
+	flex-flow: column;
+	background: transparent;
+	overflow: hidden;
+}
+
+/* 顶栏（面包屑） */
+.adminui-topbar {
+	height: 48px;
+	border-bottom: none;
+	background: rgba(255,255,255,0.72);
+	backdrop-filter: blur(20px) saturate(200%);
+	-webkit-backdrop-filter: blur(20px) saturate(200%);
+	display: flex;
+	justify-content: space-between;
+	padding: 0 var(--space-xl);
+	flex-shrink: 0;
+	border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+	box-shadow: none;
+}
+.adminui-topbar .left-panel {display: flex;align-items: center;}
+.adminui-topbar .right-panel {display: flex;align-items: center;}
+.right-panel-search {display: flex;align-items: center;}
+.right-panel-search > * + * {margin-left: 10px;}
+
+/* ==================== 标签页 ==================== */
+.adminui-tags {
+	height: 40px;
+	background: rgba(255,255,255,0.68);
+	backdrop-filter: blur(20px) saturate(200%);
+	-webkit-backdrop-filter: blur(20px) saturate(200%);
+	border-bottom: none;
+	padding: 0 var(--space-lg);
+	flex-shrink: 0;
+	border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+	box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+	margin-bottom: var(--space-sm);
+}
+.adminui-tags ul {
+	display: flex;
+	overflow: hidden;
+	gap: 6px;
+	align-items: center;
+	height: 100%;
+}
+.adminui-tags li {
+	cursor: pointer;
+	display: inline-block;
+	float: left;
+	height: 28px;
+	line-height: 28px;
+	position: relative;
+	flex-shrink: 0;
+	border-radius: var(--radius-sm);
+	transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+	background: transparent;
+}
+.adminui-tags li::after {display: none;}
+.adminui-tags li a {
+	display: inline-flex;
+	padding: 0 var(--space-md);
+	width: 100%;
+	height: 100%;
+	color: var(--text-muted);
+	text-decoration: none;
+	align-items: center;
+	font-size: 12px;
+	border-radius: var(--radius-sm);
+	font-weight: 500;
+	gap: var(--space-xs);
+}
+.adminui-tags li i {
+	margin-left: 2px;
+	border-radius: 50%;
+	width: 16px;
+	height: 16px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	font-size: 10px;
+	transition: all 0.2s ease;
+}
+.adminui-tags li i:hover {background: rgba(0,0,0,0.06);color: var(--theme-primary);}
+.adminui-tags li:hover {background: var(--bg-hover);}
+.adminui-tags li:hover a {color: var(--text-secondary);}
+.adminui-tags li.active {
+	background: var(--theme-gradient);
+	box-shadow: var(--theme-shadow);
+}
+.adminui-tags li.active a {color: #fff;font-weight: 600;}
+.adminui-tags li.active i {color: rgba(255,255,255,0.8);}
+.adminui-tags li.active i:hover {background: rgba(255,255,255,0.2);color: #fff;}
+.adminui-tags li.sortable-ghost {opacity: 0;}
+
+/* ==================== 主体内容区 ==================== */
+.adminui-main {
+	overflow: auto;
+	background: rgba(255,255,255,0.85);
+	flex: 1;
+	padding: var(--space-md);
+	border-radius: var(--radius-lg);
+	box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+}
+
+/*页面最大化*/
+.aminui.main-maximize {
+	.main-maximize-exit {display: block;}
+	.aminui-side-split, .aminui-side, .adminui-header, .adminui-topbar, .adminui-tags {display: none;}
+}
+.main-maximize-exit {
+	display: none;
+	position: fixed;
+	z-index: 3000;
+	top: -20px;
+	left: 50%;
+	margin-left: -20px;
+	border-radius: 50%;
+	width: 40px;
+	height: 40px;
+	cursor: pointer;
+	background: var(--theme-gradient);
+	text-align: center;
+	transition: all 0.3s ease;
+	box-shadow: 0 4px 12px rgba(var(--el-color-primary-rgb, 59,130,246), 0.4);
+}
+.main-maximize-exit i {font-size: 14px;margin-top: 22px;color: #fff;}
+.main-maximize-exit:hover {transform: scale(1.1);}
+
+/*定宽页面*/
+.sc-page {width: 1230px;margin: 0 auto;}
+
+/* ==================== Element Plus 菜单样式覆盖 ==================== */
+.aminui-side .el-menu {
+	border-right: none;
+	background: transparent;
+	--el-menu-bg-color: transparent;
+	--el-menu-hover-bg-color: var(--bg-muted);
+	--el-menu-text-color: var(--text-secondary);
+	--el-menu-active-color: var(--theme-primary);
+}
+.aminui-side .el-menu-item,
+.aminui-side .el-sub-menu__title {
+	height: 40px;
+	line-height: 40px;
+	margin: 2px var(--space-sm);
+	border-radius: var(--radius-sm);
+	transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+	color: var(--text-secondary);
+	font-weight: 500;
+}
+.aminui-side .el-menu-item:hover,
+.aminui-side .el-sub-menu__title:hover {
+	background: var(--bg-muted);
+	color: var(--text-primary);
+}
+.aminui-side .el-menu-item.is-active {
+	background: var(--theme-gradient-active);
+	color: var(--theme-primary);
+	font-weight: 600;
+}
+.aminui-side .el-sub-menu.is-active > .el-sub-menu__title {
+	color: var(--theme-primary);
+}
+.aminui-side .el-menu-item .el-icon,
+.aminui-side .el-sub-menu__title .el-icon {
+	color: inherit;
+	font-size: 16px;
+}
+.aminui-side .el-sub-menu .el-menu-item {
+	padding-left: 48px !important;
+}
+
+/* 折叠状态下的菜单样式 */
+.aminui-side.isCollapse .el-menu-item,
+.aminui-side.isCollapse .el-sub-menu__title {margin: 2px var(--space-xs);}
+
+/* 右侧内容区滚动条 */
+.aminui-body ::-webkit-scrollbar-thumb {background: #d1d5db;border-radius: 10px;}
+.aminui-body ::-webkit-scrollbar-thumb:hover {background: #9ca3af;}

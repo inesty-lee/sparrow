@@ -1,0 +1,102 @@
+$white: #FFFFFF !default;
+$gray-100: #F5f5f5 !default;
+$gray-200: #F0F0F0 !default;
+$gray-300: #E6E6E6 !default;
+$gray-400: #D2D2D2 !default;
+$gray-500: #BEBEBE !default;
+$gray-600: #999999 !default;
+$gray-700: #787878 !default;
+$gray-800: #666666 !default;
+$gray-900: #333333 !default;
+$black: #000000 !default;
+
+$primary: #409EFF !default;
+$secondary: #67C23A !default;
+$primary-light: #E5F2FF !default;
+$secondary-light: #F0F9EB !default;
+$info: #409EFF !default;
+$danger: #F56C6C !default;
+$warning: #E6A23C !default;
+$success: #67C23A !default;
+$info-light: #E5F2FF !default;
+$danger-light: #FDE7E7 !default;
+$warning-light: #FCF4E8 !default;
+$success-light: #F0F9EB !default;
+
+:root {
+  --primary: #409EFF;
+  --secondary: #67C23A;
+  --info: #409EFF;
+  --danger: #F56C6C;
+  --warning: #E6A23C;
+  --success: #67C23A;
+  --primary-light: #E5F2FF;
+  --secondary-light: #F0F9EB;
+  --info-light: #E5F2FF;
+  --danger-light: #FDE7E7;
+  --warning-light: #FCF4E8;
+  --success-light: #F0F9EB;
+  
+  --bg-color: #f5f6fa;
+  --bg-card: #ffffff;
+  --text-color: #333333;
+  --text-secondary: #666666;
+  --text-muted: #999999;
+  --border-color: #f0f0f0;
+  --shadow-color: rgba(0, 0, 0, 0.08);
+}
+
+.dark-mode {
+  --bg-color: #1a1a2e;
+  --bg-card: #16213e;
+  --text-color: #e0e0e0;
+  --text-secondary: #b0b0b0;
+  --text-muted: #808080;
+  --border-color: #2a2a4a;
+  --shadow-color: rgba(0, 0, 0, 0.3);
+  
+  --primary-light: #1a3a5c;
+  --secondary-light: #1a3a2c;
+  --info-light: #1a3a5c;
+  --danger-light: #3a1a1a;
+  --warning-light: #3a2a1a;
+  --success-light: #1a3a2c;
+}
+
+$light: $gray-300 !default;
+$dark: $gray-900 !default;
+$body-bg: $gray-100 !default;
+$text-muted: $gray-600 !default;
+
+$font-size-sm: 12px !default;
+$font-size-base: 14px !default;
+$font-size-md: 16px !default;
+$font-size-lg: 18px !default;
+$font-size-xlg: 24px !default;
+$font-size-xxlg: 32px !default;
+
+$spacer: 15px !default;
+$spacer-sm: 10px !default;
+$spacer-lg: 20px !default;
+
+$line-height-base: 1.5 !default;
+$line-height-lg: 1.7 !default;
+$line-height-sm: 1 !default;
+
+$font-weight-normal: normal !default;
+$font-weight-bold: bold !default;
+
+$border-width: 1px !default;
+
+$shadow-base: 0 0 10px rgba(0, 0, 0, .1) !default;
+$shadow-md: 0 0 10px rgba(0, 0, 0, .2) !default;
+$shadow-lg: 0 0 15px rgba(0, 0, 0, .2) !default;
+
+$border-radius: 4px !default;
+$border-radius-lg: 10px !default;
+$border-radius-sm: 2px !default;
+
+$transition-base: all .2s ease-in-out !default;
+$transition-fade: opacity .2s linear !default;
+$transition-collapse: height .3s ease !default;
+$transition-width: width .3s ease !default;

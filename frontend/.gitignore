@@ -1,0 +1,15 @@
+### Node / Monorepo ###
+node_modules/
+dist/
+unpackage/
+*.log
+
+### Editor ###
+.idea/
+.vscode/
+.hbuilderx/
+.DS_Store
+
+### Env ###
+.env.local
+.env.*.local

@@ -1,0 +1,75 @@
+{
+	"pages": [
+		{
+			"path": "pages/wms/index",
+			"style": {
+				"navigationBarTitleText": "仓储管理",
+				"enablePullDownRefresh": true
+			}
+		},
+		{
+			"path": "pages/wms/stock/list",
+			"style": {
+				"navigationBarTitleText": "库存查询",
+				"enablePullDownRefresh": true
+			}
+		},
+		{
+			"path": "pages/wms/stock/detail",
+			"style": {
+				"navigationBarTitleText": "库存详情"
+			}
+		},
+		{
+			"path": "pages/wms/barcode/scan",
+			"style": {
+				"navigationBarTitleText": "条码扫描"
+			}
+		},
+		{
+			"path": "pages/wms/inbound/index",
+			"style": {
+				"navigationBarTitleText": "入库管理"
+			}
+		},
+		{
+			"path": "pages/wms/outbound/index",
+			"style": {
+				"navigationBarTitleText": "出库管理"
+			}
+		},
+		{
+			"path": "pages/wms/check/index",
+			"style": {
+				"navigationBarTitleText": "库存盘点"
+			}
+		},
+		{
+			"path": "pages/wms/alert/list",
+			"style": {
+				"navigationBarTitleText": "库存预警",
+				"enablePullDownRefresh": true
+			}
+		}
+	],
+	"globalStyle": {
+		"navigationBarTextStyle": "black",
+		"navigationBarTitleText": "仓储管理",
+		"navigationBarBackgroundColor": "#ffffff",
+		"backgroundColor": "#f5f7fa"
+	},
+	"tabBar": {
+		"color": "#999999",
+		"selectedColor": "#667eea",
+		"borderStyle": "black",
+		"backgroundColor": "#ffffff",
+		"list": [
+			{
+				"pagePath": "pages/wms/index",
+				"text": "仓储",
+				"iconPath": "static/images/tabbar/portal.png",
+				"selectedIconPath": "static/images/tabbar/portal_active.png"
+			}
+		]
+	}
+}

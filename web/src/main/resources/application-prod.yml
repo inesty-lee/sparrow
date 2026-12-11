@@ -1,0 +1,119 @@
+server:
+  port: 20008
+  servlet:
+    context-path: /
+    encoding:
+      charset: UTF-8
+      enabled: true
+      force: true
+
+logging:
+  level:
+    root: info
+    org.clean: debug
+    com.mybatisflex: debug
+  pattern:
+    console: '%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{50} - %msg%n'
+    file: '%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{50} - %msg%n'
+  file:
+    name: logs/clean-admin.log
+    max-size: 10MB
+    max-history: 30
+spring:
+  servlet:
+    multipart:
+      max-file-size: 20MB   #单个文件限制
+      max-request-size: 20MB   #整个请求限制
+      resolve-lazily: true
+  main:
+    allow-circular-references: true
+  mvc:
+    pathmatch:
+      matching-strategy: ant_path_matcher
+  datasource:
+    type: com.zaxxer.hikari.HikariDataSource
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    username: ${DB_USERNAME:root}
+    # 生产环境建议改为加密值：password: ENC(密文)
+    # 生成方式：java -cp web/target/web.jar org.clean.common.tools.ConfigEncryptor <密钥> <明文>
+    # 并设置环境变量 JASYPT_ENCRYPTOR_PASSWORD=<密钥>（密钥不可入库）
+    password: ${DB_PASSWORD:}
+    url: jdbc:mysql://${DB_HOST:localhost}:${DB_PORT:3306}/${DB_NAME:sparrow}?characterEncoding=utf8&autoReconnect=true&zeroDateTimeBehavior=convertToNull&useSSL=false&allowMultiQueries=true&useJDBCCompliantTimezoneShift=true&useLegacyDatetimeCode=false&serverTimezone=Asia/Shanghai&nullCatalogMeansCurrent=true&allowPublicKeyRetrieval=true
+    hikari:
+      connection-test-query: SELECT 1
+      connection-timeout: 10000
+      idle-timeout: 30000
+      max-lifetime: 400000
+      maximum-pool-size: 20
+      minimum-idle: 5
+      pool-name: HikariCP
+      validation-timeout: 1000
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+      password: ${REDIS_PASSWORD:}
+      database: ${REDIS_DATABASE:10}
+mybatis-flex:
+  global-config:
+    key-config:
+      key-type: generator
+      before: true
+      value: flexId
+sa-token:
+  # token 名称（同时也是 cookie 名称）
+  token-name: Authorization
+  # token 有效期（单位：秒）：管理端 24 小时，商家端/消费者端在 AuthRealmManager 中按域覆盖
+  timeout: 86400
+  # token 最低活跃频率（单位：秒），-1 代表不限制
+  active-timeout: -1
+  # 关闭自动续签：管理端 token 自登录起 24 小时绝对过期，不随访问续期
+  auto-renew: false
+  # 是否允许同一账号多地同时登录 （为 true 时允许一起登录, 为 false 时新登录挤掉旧登录）
+  is-concurrent: true
+  # 在多人登录同一账号时，是否共用一个 token （为 true 时所有登录共用一个 token, 为 false 时每次登录新建一个 token）
+  is-share: true
+  # token 风格（默认可取值：uuid、simple-uuid、random-32、random-64、random-128、tik）
+  token-style: uuid
+  # 是否输出操作日志
+  is-log: true
+  token-prefix: Bearer
+
+# Swagger 配置
+swagger:
+  enabled: true
+  title: Clean Admin API
+  description: 简洁的多端管理系统API接口文档
+  version: 1.0.0
+  contact:
+    name: Clean Admin Team
+    email: admin@clean.org
+    url: https://clean.org
+  license:
+    name: MIT
+    url: https://opensource.org/licenses/MIT
+
+# 生产环境屏蔽 API 文档（避免暴露接口清单）：
+# 采用 knife4j 官方生产屏蔽（production=true 的过滤器会拦截 /doc.html、/v3/api-docs、
+# /swagger-ui 等全部文档路径，返回无权限提示）。
+# 注意：不能写成 knife4j.enable=false 或 springdoc.api-docs.enabled=false ——
+# knife4j 自动配置依赖 springdoc 的配置 Bean，关掉 springdoc 会导致应用启动失败；
+# 且 enable=false 会让屏蔽过滤器一并失效，doc.html 反而可访问。
+knife4j:
+  enable: true
+  production: true
+
+# 系统配置
+system:
+  name: Clean Admin
+  version: 1.0.0
+  description: 简洁的多端管理系统
+  login:
+    passwordEncrypt: false
+    passwordEncryptKey: ">hello,123456!!!"
+    Algorithm: AES
+  # 文件上传配置
+  file:
+    upload-path: /tmp/uploads/
+    max-size: 20MB
+    allowed-types: jpg,jpeg,png,gif,pdf,doc,docx,xls,xlsx
